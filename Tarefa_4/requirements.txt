@@ -1,0 +1,8 @@
+torch>=2.2,<3
+transformers==4.57.6
+datasets==3.6.0
+accelerate==1.15.0
+peft==0.21.3
+trl==0.12.1
+pandas>=2.2,<3
+
