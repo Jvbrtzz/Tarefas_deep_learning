@@ -15,7 +15,6 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from trl import SFTConfig, SFTTrainer
 
 
-# Configurações simples para o exercício
 MODELO = "Qwen/Qwen2.5-0.5B-Instruct"
 DATASET = "claritystorm/cfpb-consumer-complaints"
 MAX_EXEMPLOS = 240
@@ -23,8 +22,17 @@ MAX_TOKENS = 512
 EPOCAS = 1
 SEMENTE = 42
 
-saida = Path(__file__).parent / "resultados"
-saida.mkdir(parents=True, exist_ok=True)
+INSTRUCAO = (
+    "Você faz a triagem inicial de reclamações de consumidores. "
+    "Responda somente com JSON válido contendo: categoria, "
+    "produto_servico, urgencia, problema_principal e resposta_inicial. "
+    "A urgencia deve ser exatamente alta, média ou baixa. "
+    "Não invente telefones, prazos, protocolos ou fatos que não estejam "
+    "na reclamação. A resposta inicial deve apenas reconhecer o relato "
+    "e informar que o caso será analisado, sem concluir a investigação, "
+    "atribuir culpa, fornecer contatos ou usar placeholders. "
+    "Escreva a resposta inicial no idioma do cliente."
+)
 
 
 def texto(valor, padrao="Não informado"):
@@ -61,19 +69,13 @@ def estimar_urgencia(exemplo):
     return "baixa"
 
 
-def criar_resposta(exemplo, urgencia):
-    """Produz uma resposta segura usada como alvo do treinamento."""
-    produto = texto(exemplo["sub_product"], texto(exemplo["product"]))
-    problema = texto(exemplo["issue"]).lower()
-    prioridade = (
-        " Your report has been marked as high priority."
-        if urgencia == "alta"
-        else ""
-    )
+def criar_resposta(produto, problema, urgencia):
+    """Monta a resposta esperada que será usada no treinamento."""
+    prioridade = " Your report has been marked as high priority." if urgencia == "alta" else ""
 
     return (
         f"Thank you for contacting us. We understand that your complaint "
-        f"concerns {produto} and, specifically, {problema}. "
+        f"concerns {produto} and, specifically, {problema.lower()}. "
         "We have registered your case for review. Please keep any supporting "
         f"documents and reference numbers available.{prioridade} Our service "
         "team will contact you with the next steps."
@@ -82,35 +84,23 @@ def criar_resposta(exemplo, urgencia):
 
 def criar_exemplo_instrucional(exemplo):
     """Transforma uma reclamação em conversa de instrução e resposta."""
+    produto = texto(exemplo["product"])
+    produto_servico = texto(exemplo["sub_product"], produto)
     urgencia = estimar_urgencia(exemplo)
     problema = texto(exemplo["issue"])
     subproblema = texto(exemplo["sub_issue"], "")
-    if subproblema:
-        problema = f"{problema} - {subproblema}"
+    problema_principal = f"{problema} - {subproblema}" if subproblema else problema
 
     resposta = {
-        "categoria": texto(exemplo["product_normalised"], texto(exemplo["product"])),
-        "produto_servico": texto(exemplo["sub_product"], texto(exemplo["product"])),
+        "categoria": texto(exemplo["product_normalised"], produto),
+        "produto_servico": produto_servico,
         "urgencia": urgencia,
-        "problema_principal": problema,
-        "resposta_inicial": criar_resposta(exemplo, urgencia),
+        "problema_principal": problema_principal,
+        "resposta_inicial": criar_resposta(produto_servico, problema, urgencia),
     }
 
     mensagens = [
-        {
-            "role": "system",
-            "content": (
-                "Você faz a triagem inicial de reclamações de consumidores. "
-                "Responda somente com JSON válido contendo: categoria, "
-                "produto_servico, urgencia, problema_principal e resposta_inicial. "
-                "A urgencia deve ser exatamente alta, média ou baixa. "
-                "Não invente telefones, prazos, protocolos ou fatos que não estejam "
-                "na reclamação. A resposta inicial deve apenas reconhecer o relato "
-                "e informar que o caso será analisado, sem concluir a investigação, "
-                "atribuir culpa, fornecer contatos ou usar placeholders. "
-                "Escreva a resposta inicial no idioma do cliente."
-            ),
-        },
+        {"role": "system", "content": INSTRUCAO},
         {
             "role": "user",
             "content": f"Reclamação:\n{texto(exemplo['consumer_narrative'])}",
@@ -149,7 +139,10 @@ def gerar_resposta(modelo, tokenizer, mensagens):
     return tokenizer.decode(novos_ids, skip_special_tokens=True).strip()
 
 
-# 1. Carregar somente reclamações que possuem narrativa textual
+# 1. Carregar as reclamações e preparar o dataset instrucional
+saida = Path(__file__).parent / "resultados"
+saida.mkdir(parents=True, exist_ok=True)
+
 dados = load_dataset(DATASET, split="train")
 dados = dados.filter(
     lambda exemplo: exemplo["consumer_narrative"] is not None
@@ -161,58 +154,35 @@ if len(dados) < 10:
     raise ValueError("O dataset não possui exemplos suficientes com narrativa.")
 
 
-# 2. Criar e salvar o dataset instrucional
 dados = dados.map(criar_exemplo_instrucional)
+dados.select_columns("messages").to_json(
+    str(saida / "dataset_instrucional.jsonl"), force_ascii=False
+)
 
-with (saida / "dataset_instrucional.jsonl").open("w", encoding="utf-8") as arquivo:
-    for mensagens in dados["messages"]:
-        arquivo.write(json.dumps({"messages": mensagens}, ensure_ascii=False) + "\n")
-
-
-# 3. Separar treino e teste
 partes = dados.train_test_split(test_size=0.10, seed=SEMENTE)
 treino = partes["train"]
 teste = partes["test"]
+exemplos_avaliacao = teste.select(range(min(3, len(teste))))
 
 
-# 4. Carregar o Qwen
+# 2. Carregar o Qwen e gerar as respostas antes do LoRA
 tokenizer = AutoTokenizer.from_pretrained(MODELO)
 tokenizer.pad_token = tokenizer.eos_token
 
-tipo = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float32
+usa_cuda = torch.cuda.is_available()
+usa_bf16 = usa_cuda and torch.cuda.is_bf16_supported()
 modelo = AutoModelForCausalLM.from_pretrained(
     MODELO,
-    dtype=tipo,
+    dtype=torch.bfloat16 if usa_bf16 else torch.float32,
     device_map="auto",
 )
 
+respostas_antes = [
+    gerar_resposta(modelo, tokenizer, exemplo["messages"][:2])
+    for exemplo in exemplos_avaliacao
+]
 
-# 5. Gerar respostas antes do LoRA
-exemplos_avaliacao = teste.select(range(min(3, len(teste))))
-comparacao = []
-
-for exemplo in exemplos_avaliacao:
-    mensagens_entrada = exemplo["messages"][:2]
-    comparacao.append(
-        {
-            "reclamacao": exemplo["consumer_narrative"],
-            "resposta_esperada": exemplo["messages"][2]["content"],
-            "antes_lora": gerar_resposta(modelo, tokenizer, mensagens_entrada),
-        }
-    )
-
-
-# 6. Converter as conversas em texto no formato de chat do Qwen
-treino = treino.map(
-    lambda exemplo: {
-        "text": tokenizer.apply_chat_template(
-            exemplo["messages"], tokenize=False, add_generation_prompt=False
-        )
-    }
-)
-
-
-# 7. Configurar e treinar os adaptadores LoRA
+# 3. Treinar o LoRA com as conversas da coluna messages
 config_lora = LoraConfig(
     r=8,
     lora_alpha=16,
@@ -224,7 +194,6 @@ config_lora = LoraConfig(
 
 config_treino = SFTConfig(
     output_dir=str(saida / "checkpoints"),
-    dataset_text_field="text",
     max_seq_length=MAX_TOKENS,
     num_train_epochs=EPOCAS,
     per_device_train_batch_size=2,
@@ -233,8 +202,8 @@ config_treino = SFTConfig(
     logging_steps=5,
     save_strategy="no",
     report_to="none",
-    fp16=torch.cuda.is_available() and not torch.cuda.is_bf16_supported(),
-    bf16=torch.cuda.is_available() and torch.cuda.is_bf16_supported(),
+    fp16=usa_cuda and not usa_bf16,
+    bf16=usa_bf16,
     seed=SEMENTE,
 )
 
@@ -251,18 +220,24 @@ treinador.model.save_pretrained(saida / "adaptador_lora")
 tokenizer.save_pretrained(saida / "adaptador_lora")
 
 
-# 8. Gerar novamente as mesmas respostas, agora com LoRA
+# 4. Gerar as respostas com LoRA e salvar a comparação
 treinador.model.config.use_cache = True
 
-for i, exemplo in enumerate(exemplos_avaliacao):
-    comparacao[i]["depois_lora"] = gerar_resposta(
+comparacao = []
+for exemplo, antes in zip(exemplos_avaliacao, respostas_antes):
+    mensagens = exemplo["messages"]
+    depois = gerar_resposta(
         treinador.model,
         tokenizer,
-        exemplo["messages"][:2],
+        mensagens[:2],
     )
+    comparacao.append({
+        "reclamacao": exemplo["consumer_narrative"],
+        "resposta_esperada": mensagens[2]["content"],
+        "antes_lora": antes,
+        "depois_lora": depois,
+    })
 
-
-# 9. Salvar a comparação
 tabela = pd.DataFrame(comparacao)
 tabela.to_csv(saida / "comparacao_antes_depois.csv", index=False, encoding="utf-8-sig")
 
