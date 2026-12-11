@@ -1,0 +1,17 @@
+﻿id,texto,sentimento,tema,particao,previsao,probabilidade
+17,"Não precisei pôr nada no caldo, que já estava bem temperado.",positivo,comida,teste,positivo,0.551178
+18,Pediram para eu provar o nhoque da casa e ele veio borrachudo.,negativo,comida,teste,negativo,0.530535
+19,O pastel chegou sequinho e com recheio até as pontas.,positivo,comida,teste,positivo,0.645208
+20,A lasanha veio quente nas bordas e gelada no meio.,negativo,comida,teste,positivo,0.615658
+37,"O garçom soube orientar meu pai, que tinha dificuldade para ler o cardápio.",positivo,atendimento,teste,positivo,0.528026
+38,O pessoal do balcão conversava entre si e fingia que eu não estava ali.,negativo,atendimento,teste,negativo,0.635416
+39,Perguntei sobre uma troca e a atendente ofereceu duas opções que me serviam.,positivo,atendimento,teste,negativo,0.521227
+40,Entregaram o prato errado e mandaram que eu ficasse com ele mesmo assim.,negativo,atendimento,teste,negativo,0.526294
+57,O salão estava lotado e ainda assim dava para ouvir quem sentava do outro lado da mesa.,positivo,ambiente,teste,positivo,0.540462
+58,A saída do ar-condicionado soprava direto na minha nuca durante o jantar.,negativo,ambiente,teste,negativo,0.664388
+59,O quintal tinha um espaço coberto onde ficamos confortáveis durante a chuva.,positivo,ambiente,teste,positivo,0.579484
+60,Tive que arrastar a cadeira porque pingava água do teto onde eu estava.,negativo,ambiente,teste,negativo,0.67742
+77,"Achei que ia demorar por causa do movimento, mas comi antes do fim do intervalo.",positivo,espera,teste,positivo,0.570175
+78,"O lanche era gostoso, mas perdi o ônibus com a demora do pedido.",negativo,espera,teste,positivo,0.555156
+79,Pedi outra porção e ela veio antes que a primeira acabasse.,positivo,espera,teste,positivo,0.502762
+80,Não deu tempo de comer porque o prato só apareceu quando eu já precisava sair.,negativo,espera,teste,negativo,0.527483

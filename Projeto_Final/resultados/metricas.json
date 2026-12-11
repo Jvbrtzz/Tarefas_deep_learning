@@ -1,0 +1,152 @@
+{
+  "configuracao": {
+    "modelo_base": "neuralmind/bert-base-portuguese-cased",
+    "revisao": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "seed": 42,
+    "epocas": 5,
+    "lote": 8,
+    "taxa": 5e-05,
+    "limite_tokens": 64,
+    "dispositivo": "cpu",
+    "torch": "2.7.1+cu118",
+    "transformers": "4.57.6",
+    "dataset_sha256": "b768a8d0af74232d884600943338318f9bcf269a84d30025a92a4e1b29d7ebad"
+  },
+  "melhor_epoca": 3,
+  "historico": [
+    {
+      "epoca": 1,
+      "perda_treino": 0.6972923974196116,
+      "validacao": {
+        "exemplos": 16,
+        "acuracia": 0.5625,
+        "f1_macro": 0.5607843137254902,
+        "ordem_das_classes": [
+          "positivo",
+          "negativo"
+        ],
+        "matriz_confusao": [
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "epoca": 2,
+      "perda_treino": 0.650019516547521,
+      "validacao": {
+        "exemplos": 16,
+        "acuracia": 0.5625,
+        "f1_macro": 0.5607843137254902,
+        "ordem_das_classes": [
+          "positivo",
+          "negativo"
+        ],
+        "matriz_confusao": [
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "epoca": 3,
+      "perda_treino": 0.6287487943967184,
+      "validacao": {
+        "exemplos": 16,
+        "acuracia": 0.625,
+        "f1_macro": 0.6,
+        "ordem_das_classes": [
+          "positivo",
+          "negativo"
+        ],
+        "matriz_confusao": [
+          [
+            7,
+            1
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "epoca": 4,
+      "perda_treino": 0.5592065751552582,
+      "validacao": {
+        "exemplos": 16,
+        "acuracia": 0.625,
+        "f1_macro": 0.6,
+        "ordem_das_classes": [
+          "positivo",
+          "negativo"
+        ],
+        "matriz_confusao": [
+          [
+            7,
+            1
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "epoca": 5,
+      "perda_treino": 0.5261225203673044,
+      "validacao": {
+        "exemplos": 16,
+        "acuracia": 0.5625,
+        "f1_macro": 0.5607843137254902,
+        "ordem_das_classes": [
+          "positivo",
+          "negativo"
+        ],
+        "matriz_confusao": [
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      }
+    }
+  ],
+  "teste": {
+    "exemplos": 16,
+    "acuracia": 0.8125,
+    "f1_macro": 0.8117647058823529,
+    "ordem_das_classes": [
+      "positivo",
+      "negativo"
+    ],
+    "matriz_confusao": [
+      [
+        7,
+        1
+      ],
+      [
+        2,
+        6
+      ]
+    ]
+  }
+}

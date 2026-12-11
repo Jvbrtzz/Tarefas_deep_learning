@@ -1,0 +1,81 @@
+id,texto,sentimento,tema,particao
+1,"O peixe veio suculento e no ponto que pedi.",positivo,comida,treino
+2,"A massa chegou fria e estava grudada.",negativo,comida,treino
+3,"Pedi a sobremesa de novo porque o primeiro pedaço acabou num instante.",positivo,comida,treino
+4,"O molho tinha tanto sal que larguei o prato pela metade.",negativo,comida,treino
+5,"Dava para sentir o sabor da fruta no suco.",positivo,comida,treino
+6,"O hambúrguer era bonito na foto, mas a carne veio seca.",negativo,comida,treino
+7,"A casquinha da torta estava crocante e o recheio bem leve.",positivo,comida,treino
+8,"O risoto estava tão duro que dava para ouvir o arroz quebrar.",negativo,comida,treino
+9,"Achei que seria enjoativo, mas o bolo tinha o doce na medida.",positivo,comida,treino
+10,"Não consegui terminar a sopa, que tinha gosto de queimado.",negativo,comida,treino
+11,"O tempero do feijão me lembrou o almoço da minha avó.",positivo,comida,treino
+12,"O pão do sanduíche se desmanchava de tão molhado.",negativo,comida,treino
+13,"A pizza tinha borda dourada e chegou bem quente.",positivo,comida,validacao
+14,"O frango deixou uma sensação gordurosa na boca.",negativo,comida,validacao
+15,"A salada tinha folhas firmes e o molho combinava com elas.",positivo,comida,validacao
+16,"Gostei da apresentação, mas a mistura de sabores ficou estranha.",negativo,comida,validacao
+17,"Não precisei pôr nada no caldo, que já estava bem temperado.",positivo,comida,teste
+18,"Pediram para eu provar o nhoque da casa e ele veio borrachudo.",negativo,comida,teste
+19,"O pastel chegou sequinho e com recheio até as pontas.",positivo,comida,teste
+20,"A lasanha veio quente nas bordas e gelada no meio.",negativo,comida,teste
+21,"O garçom explicou os ingredientes com calma quando perguntei.",positivo,atendimento,treino
+22,"A atendente me interrompeu toda vez que tentei explicar o pedido.",negativo,atendimento,treino
+23,"Perceberam a troca no pedido e corrigiram antes que eu precisasse reclamar.",positivo,atendimento,treino
+24,"Me trouxeram a conta errada e ainda insistiram no valor.",negativo,atendimento,treino
+25,"A equipe ajudou minha mãe a se acomodar na cadeira.",positivo,atendimento,treino
+26,"O garçom falou comigo num tom de deboche quando pedi água.",negativo,atendimento,treino
+27,"A moça do caixa separou a conta sem fazer cara feia.",positivo,atendimento,treino
+28,"Ninguém apareceu para anotar o pedido mesmo depois de eu chamar várias vezes.",negativo,atendimento,treino
+29,"Pedi uma sugestão e a equipe encontrou uma opção dentro do meu orçamento.",positivo,atendimento,treino
+30,"Eu pedi o prato sem cebola, mas ignoraram o recado e serviram assim mesmo.",negativo,atendimento,treino
+31,"Fizeram questão de conferir se a porção era suficiente para a mesa.",positivo,atendimento,treino
+32,"A recepcionista perdeu a reserva e jogou a culpa em mim.",negativo,atendimento,treino
+33,"Quem nos recebeu lembrou do pedido especial que fiz na reserva.",positivo,atendimento,validacao
+34,"Quando comentei o erro na cobrança, a equipe mal me deixou falar.",negativo,atendimento,validacao
+35,"Trocaram minha cadeira quebrada com atenção e pediram desculpas.",positivo,atendimento,validacao
+36,"Foi só eu pedir para ver o cardápio de novo e o atendente revirou os olhos.",negativo,atendimento,validacao
+37,"O garçom soube orientar meu pai, que tinha dificuldade para ler o cardápio.",positivo,atendimento,teste
+38,"O pessoal do balcão conversava entre si e fingia que eu não estava ali.",negativo,atendimento,teste
+39,"Perguntei sobre uma troca e a atendente ofereceu duas opções que me serviam.",positivo,atendimento,teste
+40,"Entregaram o prato errado e mandaram que eu ficasse com ele mesmo assim.",negativo,atendimento,teste
+41,"As janelas abertas deixavam o salão arejado.",positivo,ambiente,treino
+42,"A luz era tão fraca que usei o celular para ler o cardápio.",negativo,ambiente,treino
+43,"A música estava baixa o suficiente para conversar à vontade.",positivo,ambiente,treino
+44,"Minha cadeira balançava sempre que eu me mexia.",negativo,ambiente,treino
+45,"O pátio tinha sombra e foi gostoso almoçar ali.",positivo,ambiente,treino
+46,"O salão estava abafado e saí de lá suando.",negativo,ambiente,treino
+47,"O espaço entre as mesas deixava todo mundo passar com conforto.",positivo,ambiente,treino
+48,"Sentamos perto do banheiro e o cheiro chegava até a mesa.",negativo,ambiente,treino
+49,"A iluminação suave deixou o jantar bem aconchegante.",positivo,ambiente,treino
+50,"Tinha gordura no chão e quase escorreguei voltando para a mesa.",negativo,ambiente,treino
+51,"As crianças puderam brincar num cantinho sem esbarrar nas mesas.",positivo,ambiente,treino
+52,"A caixa de som chiava e precisei gritar para conversar.",negativo,ambiente,treino
+53,"Mesmo cheio, o salão tinha uma temperatura agradável.",positivo,ambiente,validacao
+54,"As mesas estavam tão apertadas que bati no cotovelo do vizinho.",negativo,ambiente,validacao
+55,"O banco perto da janela era confortável e tinha vista para o jardim.",positivo,ambiente,validacao
+56,"A decoração era bonita, mas o eco no salão dava dor de cabeça.",negativo,ambiente,validacao
+57,"O salão estava lotado e ainda assim dava para ouvir quem sentava do outro lado da mesa.",positivo,ambiente,teste
+58,"A saída do ar-condicionado soprava direto na minha nuca durante o jantar.",negativo,ambiente,teste
+59,"O quintal tinha um espaço coberto onde ficamos confortáveis durante a chuva.",positivo,ambiente,teste
+60,"Tive que arrastar a cadeira porque pingava água do teto onde eu estava.",negativo,ambiente,teste
+61,"O almoço chegou a tempo de eu voltar ao trabalho sem correria.",positivo,espera,treino
+62,"A entrada levou tanto tempo que precisei cancelar o prato principal.",negativo,espera,treino
+63,"Tinha gente na fila, mas liberaram nossa mesa em poucos minutos.",positivo,espera,treino
+64,"O café chegou depois que todo mundo já tinha levantado da mesa.",negativo,espera,treino
+65,"A cozinha conseguiu trazer os pratos da mesa juntos e na hora combinada.",positivo,espera,treino
+66,"Disseram que seriam vinte minutos e esperei mais de uma hora.",negativo,espera,treino
+67,"Pedi no balcão e retirei a refeição dentro do prazo que me deram.",positivo,espera,treino
+68,"Meu amigo terminou de comer antes de trazerem o meu prato.",negativo,espera,treino
+69,"A fila andou depressa mesmo no horário de almoço.",positivo,espera,treino
+70,"Minha mesa ficou vazia por quarenta minutos depois de anotarem o pedido.",negativo,espera,treino
+71,"Assim que pedi a conta, já trouxeram a maquininha.",positivo,espera,treino
+72,"Passei boa parte do meu intervalo parado na fila do caixa.",negativo,espera,treino
+73,"A sobremesa chegou antes de eu terminar o café, como tinha pedido.",positivo,espera,validacao
+74,"Já estava escurecendo quando chamaram a gente para um almoço marcado para as duas.",negativo,espera,validacao
+75,"Meu pedido para viagem ficou pronto enquanto eu ainda escolhia a bebida.",positivo,espera,validacao
+76,"As crianças cansaram de esperar e acabamos desistindo da mesa.",negativo,espera,validacao
+77,"Achei que ia demorar por causa do movimento, mas comi antes do fim do intervalo.",positivo,espera,teste
+78,"O lanche era gostoso, mas perdi o ônibus com a demora do pedido.",negativo,espera,teste
+79,"Pedi outra porção e ela veio antes que a primeira acabasse.",positivo,espera,teste
+80,"Não deu tempo de comer porque o prato só apareceu quando eu já precisava sair.",negativo,espera,teste
