@@ -1,0 +1,17 @@
+{
+  "pares": {
+    "total": 10,
+    "acertos": 3,
+    "acuracia": 0.3
+  },
+  "frases": {
+    "total": 20,
+    "acertos": 13,
+    "acuracia": 0.65
+  },
+  "ordenacao": {
+    "total": 10,
+    "acertos": 8,
+    "acuracia": 0.8
+  }
+}

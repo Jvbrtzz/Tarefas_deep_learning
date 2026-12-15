@@ -1,0 +1,11 @@
+﻿id_par,frase_positivo,previsao_positivo,pontuacao_positivo,score_positivo_frase_positivo,frase_negativo,previsao_negativo,pontuacao_negativo,score_positivo_frase_negativo,frases_corretas,par_correto,ordem_correta
+1,Eu recomendo esse restaurante pela qualidade da comida.,positivo,0.613494,0.613494,Eu não recomendo esse restaurante pela qualidade da comida.,positivo,0.549159,0.549159,1,0,1
+2,O atendimento foi excelente e voltaria com certeza.,positivo,0.613487,0.613487,O atendimento não foi excelente e não voltaria.,positivo,0.571161,0.571161,1,0,1
+3,"A comida estava deliciosa e, apesar da demora, valeu a espera.",positivo,0.66632,0.66632,"A comida estava deliciosa, mas a demora estragou a experiência.",positivo,0.656806,0.656806,1,0,1
+4,"O ambiente era simples, porém o atendimento compensou tudo.",positivo,0.666475,0.666475,"O ambiente era bonito, porém o atendimento deixou muito a desejar.",positivo,0.626782,0.626782,1,0,1
+5,A experiência foi extremamente satisfatória.,positivo,0.628649,0.628649,A experiência foi extremamente decepcionante.,positivo,0.566537,0.566537,1,0,1
+6,O produto superou minhas expectativas e chegou rapidamente.,positivo,0.611746,0.611746,O produto ficou abaixo das minhas expectativas e chegou rapidamente.,positivo,0.609676,0.609676,1,0,1
+7,"O preço era alto, mas a qualidade justificou cada centavo.",positivo,0.624116,0.624116,O preço era alto e a qualidade não justificou o investimento.,positivo,0.594819,0.594819,1,0,1
+8,"Esperei uma hora, mas pelo menos a comida estava maravilhosa.",positivo,0.626011,0.626011,"Esperei uma hora, mas pelo menos a comida estava fria.",positivo,0.565246,0.565246,1,0,1
+9,"O pedido chegou atrasado, mas o suporte resolveu tudo rapidamente.",positivo,0.609671,0.609671,O pedido chegou atrasado e o suporte não resolveu o problema.,positivo,0.578858,0.578858,1,0,1
+10,"Não gostei muito do ambiente, mas a comida estava fantástica e voltaria.",positivo,0.632843,0.632843,"Gostei muito do ambiente, mas a comida estava péssima e não voltaria.",positivo,0.588827,0.588827,1,0,1
